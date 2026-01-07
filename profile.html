@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Capcom Company</title>
+
+    <style>
+        /* ===== RESET & GENERAL ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #0a0e27;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== NAVIGATION ===== */
+        .navbar {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo h1 {
+            color: #fff;
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        /* ===== SECTIONS ===== */
+        .profile-section {
+            padding: 5rem 0;
+            background: #fff;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #1e3c72;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        /* ===== PROFILE HEADER ===== */
+        .profile-header {
+            background: linear-gradient(135deg, #667eea 0%, #1e3c72 100%);
+            padding: 8rem 0 5rem;
+            margin-top: 60px;
+            text-align: center;
+            color: #fff;
+        }
+
+        .profile-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* ===== ABOUT CONTENT ===== */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            color: #fff;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* ===== TIMELINE ===== */
+        .timeline {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .timeline-year {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+            min-width: 100px;
+        }
+
+        .timeline-content {
+            flex: 1;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .timeline-content h3 {
+            color: #1e3c72;
+            margin-bottom: 0.5rem;
+        }
+
+        /* ===== GAMES GRID ===== */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .game-card {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .game-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .game-card h3 {
+            color: #1e3c72;
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        .game-card p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: #1e3c72;
+            color: #fff;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        .footer p {
+            margin: 0.5rem 0;
+            opacity: 0.9;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline-item {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>CAPCOM</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="profile.html" class="active">Profile</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Profile Header -->
+    <section class="profile-header">
+        <div class="container">
+            <h1>Company Profile</h1>
+            <p>Discover the legacy and innovation behind Capcom</p>
+        </div>
+    </section>
+
+    <!-- Company Overview -->
+    <section class="profile-section">
+        <div class="container">
+            <h2 class="section-title">About Capcom</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Sejarah Singkat</h3>
+                    <p>Capcom Co., Ltd. (株式会社カプコン) adalah perusahaan pengembang dan penerbit video game multinasional asal Jepang yang berkantor pusat di Osaka. Nama "Capcom" merupakan singkatan dari "Capsule Computers", yang mencerminkan visi awal perusahaan untuk mengemas game berkualitas tinggi dalam "kapsul" yang mudah diakses.</p>
+                    
+                    <h3>Visi & Misi</h3>
+                    <p>Capcom berkomitmen untuk menciptakan pengalaman gaming yang menghibur dan menginspirasi pemain di seluruh dunia. Dengan menggabungkan storytelling yang kuat, gameplay inovatif, dan teknologi terkini, Capcom terus mendorong batas-batas industri game.</p>
+                    
+                    <h3>Pencapaian</h3>
+                    <p>Sepanjang sejarahnya, Capcom telah menjual lebih dari 100 juta unit game di seluruh dunia, menciptakan franchise ikonik yang disukai berbagai generasi gamer, dan memenangkan berbagai penghargaan industri bergengsi.</p>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <h3>1979</h3>
+                        <p>Founded</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>3000+</h3>
+                        <p>Employees</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>Global</h3>
+                        <p>Presence</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="profile-section" style="background: #f8f9fa;">
+        <div class="container">
+            <h2 class="section-title">Company Timeline</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">1979</div>
+                    <div class="timeline-content">
+                        <h3>Foundation</h3>
+                        <p>Capcom didirikan sebagai perusahaan manufaktur dan distribusi mesin arcade elektronik di Osaka, Jepang.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">1983</div>
+                    <div class="timeline-content">
+                        <h3>First Video Game</h3>
+                        <p>Merilis game arcade pertama mereka, menandai awal perjalanan Capcom di industri video game.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">1987</div>
+                    <div class="timeline-content">
+                        <h3>Street Fighter Launch</h3>
+                        <p>Meluncurkan Street Fighter, yang kemudian menjadi salah satu franchise fighting game paling ikonik sepanjang masa.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">1996</div>
+                    <div class="timeline-content">
+                        <h3>Resident Evil Era</h3>
+                        <p>Resident Evil dirilis untuk PlayStation, menciptakan genre survival horror modern dan menjadi salah satu franchise terlaris Capcom.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">2001</div>
+                    <div class="timeline-content">
+                        <h3>Devil May Cry</h3>
+                        <p>Memperkenalkan Devil May Cry, mendefinisikan ulang genre action dengan sistem combo yang stylish dan gameplay yang intens.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">2004</div>
+                    <div class="timeline-content">
+                        <h3>Monster Hunter Success</h3>
+                        <p>Monster Hunter untuk PlayStation 2 dirilis, memulai franchise yang akan menjadi fenomena global, terutama di Asia.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">2017</div>
+                    <div class="timeline-content">
+                        <h3>RE Engine Launch</h3>
+                        <p>Capcom mengembangkan RE Engine, game engine proprietary yang digunakan untuk menghadirkan visual dan performa berkelas dunia.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">2024</div>
+                    <div class="timeline-content">
+                        <h3>Continued Innovation</h3>
+                        <p>Capcom terus berinovasi dengan teknologi terbaru, menghadirkan game-game berkualitas tinggi dan memperluas franchise legendaris mereka.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leadership Section -->
+    <section class="profile-section">
+        <div class="container">
+            <h2 class="section-title">Leadership</h2>
+            <div class="games-grid">
+                <div class="game-card">
+                    <div class="game-icon">👤</div>
+                    <h3>Haruhiro Tsujimoto</h3>
+                    <p>President & COO</p>
+                </div>
+                <div class="game-card">
+                    <div class="game-icon">🎮</div>
+                    <h3>Development Teams</h3>
+                    <p>World-class developers</p>
+                </div>
+                <div class="game-card">
+                    <div class="game-icon">🌏</div>
+                    <h3>Global Operations</h3>
+                    <p>Worldwide presence</p>
+                </div>
+                <div class="game-card">
+                    <div class="game-icon">💡</div>
+                    <h3>Innovation Hub</h3>
+                    <p>Cutting-edge R&D</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Capcom. All Rights Reserved.</p>
+            <p>Creating unforgettable gaming experiences worldwide</p>
+        </div>
+    </footer>
+
+    <script>
+        // ===== DIGITAL CLOCK FUNCTION =====
+        function updateClock() {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+
+            const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+            const months = ['January', 'February', 'March', 'April', 'May', 'June', 
+                            'July', 'August', 'September', 'October', 'November', 'December'];
+
+            const dayName = days[now.getDay()];
+            const date = String(now.getDate()).padStart(2, '0');
+            const monthName = months[now.getMonth()];
+            const year = now.getFullYear();
+
+            if (document.getElementById('hours')) document.getElementById('hours').textContent = hours;
+            if (document.getElementById('minutes')) document.getElementById('minutes').textContent = minutes;
+            if (document.getElementById('seconds')) document.getElementById('seconds').textContent = seconds;
+            if (document.getElementById('day')) document.getElementById('day').textContent = dayName;
+            if (document.getElementById('date')) document.getElementById('date').textContent = date;
+            if (document.getElementById('month')) document.getElementById('month').textContent = monthName;
+            if (document.getElementById('year')) document.getElementById('year').textContent = year;
+        }
+
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // ===== SCROLL ANIMATIONS =====
+        window.addEventListener('scroll', function() {
+            const elements = document.querySelectorAll('.game-card, .timeline-item');
+
+            elements.forEach(element => {
+                const position = element.getBoundingClientRect();
+                if (position.top < window.innerHeight && position.bottom >= 0) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const animatedElements = document.querySelectorAll('.game-card, .timeline-item');
+            animatedElements.forEach(element => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(30px)';
+                element.style.transition = 'all 0.6s ease';
+            });
+            window.dispatchEvent(new Event('scroll'));
+        });
+
+        // ===== NAVBAR SCROLL EFFECT =====
+        let lastScroll = 0;
+        const navbar = document.querySelector('.navbar');
+
+        window.addEventListener('scroll', function() {
+            const currentScroll = window.pageYOffset;
+
+            if (currentScroll <= 0) {
+                navbar.style.boxShadow = '0 2px 10px rgba(0,0,0,0.3)';
+                return;
+            }
+
+            if (currentScroll > lastScroll) {
+                navbar.style.transform = 'translateY(-100%)';
+            } else {
+                navbar.style.transform = 'translateY(0)';
+                navbar.style.boxShadow = '0 4px 20px rgba(0,0,0,0.4)';
+            }
+
+            lastScroll = currentScroll;
+        });
+
+        // ===== CONSOLE WELCOME =====
+        console.log('%c Welcome to Capcom Website! ', 
+            'background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; font-size: 20px; padding: 10px; border-radius: 5px;');
+    </script>
+</body>
+</html>
